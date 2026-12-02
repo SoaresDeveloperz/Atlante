@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>
+  /* ===================== EDITE AQUI ===================== */
+  const CHECKOUT_URL = "https://pay.kiwify.com.br/SEU-LINK"; // link do checkout do produto na Kiwify
+  const WHATSAPP = "5524992258424";                         // 55 + DDD + número, só números (ex.: 5524999999999)
+  /* ====================================================== */
+  const MENSAGEM_PADRAO = "Oi! Vi a página do Site Profissional em 48h e tenho uma dúvida.";
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // Repassa as UTMs da página pro checkout (ajuda o Utmify a saber de onde veio a venda)
+    var checkout = CHECKOUT_URL;
+    try {
+      var destino = new URL(CHECKOUT_URL);
+      var origem = new URLSearchParams(location.search);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck"].forEach(function (k) {
+        if (origem.has(k)) destino.searchParams.set(k, origem.get(k));
+      });
+      checkout = destino.toString();
+    } catch (e) {}
+    document.querySelectorAll("[data-checkout]").forEach(function (a) { a.href = checkout; });
+    document.querySelectorAll("[data-whatsapp]").forEach(function (a) {
+      var msg = a.getAttribute("data-whatsapp") || MENSAGEM_PADRAO;
+      a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    });
+  });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Site Profissional em 48h | Atlante</title>
+<meta name="description" content="Site de uma página para o seu negócio, feito para o celular, com botão de WhatsApp, mapa e horário. No ar em até 48 horas úteis por R$ 89,90, sem mensalidade.">
+<meta property="og:title" content="Site Profissional em 48h | Atlante">
+<meta property="og:description" content="Site de uma página para o seu negócio, com botão de WhatsApp, mapa e horário. R$ 89,90, sem mensalidade.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23000'/%3E%3Ccircle cx='16' cy='9.5' r='5' fill='%23FF3D8B'/%3E%3Cpath d='M6 27 16 16 26 27' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5/wdth.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/600.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --preto: #000000;
+    --painel: #0E0E13;
+    --borda: #25252F;
+    --texto: #F5F5F7;
+    --suave: #A3A3AE;
+    --apagado: #85858F;
+    --rosa: #FF3D8B;      /* ação: comprar */
+    --rosa-claro: #FF6AA7;
+    --ciano: #2CE5FF;     /* detalhes, links, foco */
+    --limao: #D4FF3A;     /* pronto / no ar */
+    --whats: #25D366;
+    --fonte: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0;
+    font-family: var(--fonte);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--texto);
+    background: var(--preto);
+    overflow-x: clip;
+  }
+  ::selection { background: var(--rosa); color: #000; }
+  h1, h2, h3, p, figure { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ciano); outline-offset: 3px; }
+
+  .wrap { max-width: 1120px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 40px); }
+
+  /* ---------- Topo ---------- */
+  .topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+  .marca {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--texto); text-decoration: none;
+    font-size: 1.25rem; font-weight: 800; font-stretch: 118%; letter-spacing: -0.02em;
+  }
+  .marca svg { width: 30px; height: 30px; flex: none; }
+  .topo-whats {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    font-size: .95rem; font-weight: 640; text-decoration: none;
+  }
+  .topo-whats:hover { border-color: #fff; }
+  .bolha { width: 18px; height: 18px; flex: none; color: var(--whats); }
+
+  /* ---------- Botões ---------- */
+  .botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 56px; padding: 14px 26px; border-radius: 12px;
+    font-family: var(--fonte); font-size: 1.05rem; font-weight: 720; font-stretch: 104%;
+    line-height: 1.15; text-align: center; text-decoration: none;
+    transition: background-color .15s, border-color .15s;
+  }
+  .botao-principal { background: var(--rosa); color: #000; }
+  .botao-principal:hover { background: var(--rosa-claro); }
+  .botao-whats { background: transparent; color: var(--texto); border: 1.5px solid rgba(255, 255, 255, .38); }
+  .botao-whats:hover { border-color: #fff; background: rgba(255, 255, 255, .06); }
+  .botao-whats .bolha { width: 20px; height: 20px; }
+  .acoes { display: grid; gap: 12px; }
+  @media (min-width: 561px) { .acoes { justify-content: start; } }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid; gap: 44px; align-items: center;
+    padding-block: clamp(24px, 4vw, 56px) clamp(64px, 8vw, 104px);
+  }
+  @media (min-width: 920px) { .hero { grid-template-columns: 1.08fr 1fr; gap: 48px; } }
+  .hero h1 {
+    font-size: clamp(3rem, 4.4vw + 1rem, 5.4rem);
+    font-weight: 820; font-stretch: 116%;
+    line-height: .96; letter-spacing: -0.035em;
+  }
+  .sub { margin-top: 24px; max-width: 33rem; font-size: 1.15rem; color: var(--suave); }
+  .hero .acoes { margin-top: 30px; }
+  .nota { margin-top: 14px; font-size: .95rem; color: var(--apagado); }
+
+  /* Vitrine: grade de fundo, globo, órbita e leque de celulares */
+  .vitrine { position: relative; isolation: isolate; container-type: inline-size; }
+  .vitrine::before {
+    content: ""; position: absolute; inset: -48px 0 -8px; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px) 50% 50% / 44px 44px,
+      linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px) 50% 50% / 44px 44px;
+    -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent);
+    mask-image: radial-gradient(closest-side, #000 45%, transparent);
+  }
+  .leque {
+    --pw: min(214px, 37.5cqi);
+    position: relative;
+    height: calc(var(--pw) * 2.22 + 30px);
+  }
+  .leque::before {
+    content: ""; position: absolute; left: 50%; top: 48%;
+    width: calc(var(--pw) * 2.6); aspect-ratio: 1;
+    translate: -50% -50%; border-radius: 50%;
+    background: var(--rosa);
+  }
+  .orbita {
+    position: absolute; left: 50%; top: 52%;
+    width: min(calc(var(--pw) * 3.2), 100cqi); aspect-ratio: 3 / 1;
+    translate: -50% -50%; rotate: -14deg;
+    border: 1.5px solid var(--ciano); border-radius: 50%;
+  }
+  .orbita::after {
+    content: ""; position: absolute; right: -7px; top: 50%; translate: 0 -50%;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--limao);
+  }
+  .celular {
+    position: absolute; left: 50%; top: 22px;
+    width: var(--pw); aspect-ratio: 9 / 19;
+    translate: -50% 0; transform-origin: 50% 100%;
+    padding: calc(var(--pw) * .035);
+    border-radius: calc(var(--pw) * .15);
+    background: #17171D;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 0 34px 50px -24px rgba(0, 0, 0, .85);
+  }
+  .c1 { z-index: 1; transform: translateX(calc(var(--pw) * -0.48)) rotate(-7.5deg); }
+  .c2 { z-index: 3; transform: translateY(-12px); }
+  .c3 { z-index: 2; transform: translateX(calc(var(--pw) * 0.48)) rotate(7.5deg); }
+  @keyframes abre-leque { from { transform: translateX(0) rotate(0deg); } }
+  .c1, .c3 { animation: abre-leque .9s cubic-bezier(.2, .75, .2, 1) .25s both; }
+  @media (prefers-reduced-motion: reduce) { .c1, .c3 { animation: none; } }
+  .vitrine figcaption { margin-top: 22px; text-align: center; font-size: .92rem; color: var(--apagado); }
+
+  /* Mini-sites dentro dos celulares (medidas em cqi = % da largura da tela) */
+  .tela {
+    position: relative; height: 100%; overflow: hidden;
+    display: flex; flex-direction: column;
+    border-radius: calc(var(--pw) * .115);
+    container-type: inline-size;
+    --m-linha: rgba(0, 0, 0, .12);
+    --m-mapa: #ECE8E1;
+    --m-rua: #fff;
+  }
+  .ilha { position: absolute; z-index: 2; top: 3.6cqi; left: 50%; translate: -50% 0; width: 27cqi; height: 7.2cqi; border-radius: 99px; background: #0A0A0E; }
+  .m-topo { display: flex; justify-content: space-between; align-items: center; padding: 15cqi 7cqi 4cqi; }
+  .m-nome { font-size: 7.4cqi; font-weight: 800; font-stretch: 75%; line-height: 1; }
+  .m-menu {
+    width: 7cqi; height: 5cqi;
+    background:
+      linear-gradient(currentColor 0 0) 0 0 / 100% 1cqi no-repeat,
+      linear-gradient(currentColor 0 0) 0 50% / 100% 1cqi no-repeat,
+      linear-gradient(currentColor 0 0) 0 100% / 100% 1cqi no-repeat;
+  }
+  .m-arte { position: relative; flex: none; height: 58cqi; margin: 0 5cqi; border-radius: 5cqi; overflow: hidden; }
+  .m-corpo { flex: 1; display: flex; flex-direction: column; gap: 3.5cqi; padding: 6cqi 7cqi 7cqi; }
+  .m-titulo { font-size: 10cqi; font-weight: 820; font-stretch: 72%; line-height: .98; }
+  .m-lista { list-style: none; margin: 0; padding: 0; font-size: 5cqi; line-height: 1.3; }
+  .m-lista li { display: flex; justify-content: space-between; gap: 2cqi; padding: 2.4cqi 0; border-bottom: .5cqi solid var(--m-linha); }
+  .m-mapa {
+    position: relative; flex: none; height: 22cqi; margin-top: auto;
+    border-radius: 4cqi; overflow: hidden;
+    background:
+      linear-gradient(90deg, #0000 30%, var(--m-rua) 30% 34%, #0000 34%),
+      linear-gradient(0deg, #0000 55%, var(--m-rua) 55% 63%, #0000 63%),
+      linear-gradient(28deg, #0000 70%, var(--m-rua) 70% 74%, #0000 74%),
+      var(--m-mapa);
+  }
+  .m-mapa i {
+    position: absolute; left: 56%; top: 20%;
+    width: 6.4cqi; height: 6.4cqi; rotate: -45deg;
+    border-radius: 50% 50% 50% 0; background: #E5483B;
+  }
+  .m-mapa i::after { content: ""; position: absolute; inset: 1.9cqi; border-radius: 50%; background: #fff; }
+  .m-botao {
+    display: flex; align-items: center; justify-content: center; gap: 2cqi;
+    padding: 4.2cqi 3cqi; border-radius: 99px;
+    background: #1FAF5B; color: #fff; font-size: 5cqi; font-weight: 700; line-height: 1.1;
+  }
+  .m-botao svg { width: 5.4cqi; height: 5.4cqi; flex: none; }
+  .m-info { font-size: 4.2cqi; text-align: center; opacity: .75; }
+
+  .site-navalha { background: #1F2E35; color: #F3E9D8; --m-linha: rgba(243, 233, 216, .18); --m-mapa: #2B3E47; --m-rua: rgba(243, 233, 216, .2); }
+  .arte-navalha { background: repeating-linear-gradient(-50deg, #C8874E 0 6cqi, #F3E9D8 6cqi 12cqi, #2C4049 12cqi 18cqi); }
+  .arte-navalha b {
+    position: absolute; inset: 0; margin: auto;
+    width: 30cqi; height: 30cqi; border-radius: 50%;
+    display: grid; place-items: center;
+    background: #1F2E35; color: #F3E9D8;
+    font-size: 13cqi; font-weight: 850; font-stretch: 65%;
+  }
+
+  .site-brasa { background: #fff; color: #2A1712; --m-linha: rgba(42, 23, 18, .14); }
+  .site-brasa .m-topo { background: #C2361F; color: #FFF1E0; }
+  .site-brasa .m-arte { margin: 0; border-radius: 0; height: 64cqi; }
+  .arte-brasa { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1cqi; background: #C2361F; }
+  .arte-brasa i { display: block; width: 52cqi; }
+  .arte-brasa .pao-cima {
+    height: 15cqi; border-radius: 26cqi 26cqi 2.5cqi 2.5cqi;
+    background:
+      radial-gradient(1.3cqi .8cqi at 30% 45%, #FFF3DC 96%, #0000),
+      radial-gradient(1.3cqi .8cqi at 50% 28%, #FFF3DC 96%, #0000),
+      radial-gradient(1.3cqi .8cqi at 69% 46%, #FFF3DC 96%, #0000),
+      radial-gradient(1.3cqi .8cqi at 42% 66%, #FFF3DC 96%, #0000),
+      radial-gradient(1.3cqi .8cqi at 60% 68%, #FFF3DC 96%, #0000),
+      #E9A84C;
+  }
+  .arte-brasa .alface { width: 58cqi; height: 3.6cqi; border-radius: 2cqi; background: #7DB24D; }
+  .arte-brasa .queijo { width: 56cqi; height: 3.4cqi; border-radius: 1cqi; background: #FFC83A; }
+  .arte-brasa .carne { width: 56cqi; height: 8.5cqi; border-radius: 4cqi; background: #5B2D1C; }
+  .arte-brasa .pao-baixo { height: 7cqi; border-radius: 2cqi 2cqi 5cqi 5cqi; background: #E9A84C; }
+
+  .site-lume { background: #F3EDFF; color: #3B2370; --m-linha: rgba(59, 35, 112, .16); --m-mapa: #E4DAFB; --m-rua: #FBF9FF; }
+  .site-lume .m-nome { font-stretch: 112%; font-weight: 600; letter-spacing: .02em; }
+  .site-lume .m-titulo { font-size: 8.4cqi; font-weight: 560; font-stretch: 112%; line-height: 1.05; }
+  .arte-lume { background: #E2D5FF; }
+  .arte-lume::before {
+    content: ""; position: absolute; left: 50%; top: 10cqi;
+    width: 30cqi; aspect-ratio: 1; translate: -50% 0;
+    border-radius: 50%; background: #FFB869;
+  }
+  .arte-lume::after {
+    content: ""; position: absolute; left: 16cqi; right: 16cqi; bottom: 0;
+    height: 30cqi; border-radius: 30cqi 30cqi 0 0; background: #A98BFF;
+  }
+
+  /* ---------- Seções ---------- */
+  .secao { padding-block: clamp(64px, 9vw, 112px); border-top: 1px solid var(--borda); }
+  .titulo {
+    font-size: clamp(2rem, 2.2vw + 1rem, 2.85rem);
+    font-weight: 800; font-stretch: 112%;
+    line-height: 1.02; letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .intro { margin-top: 14px; font-size: 1.15rem; color: var(--suave); }
+
+  /* Como funciona: pipeline de 3 etapas */
+  .passos { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 36px; }
+  @media (min-width: 800px) { .passos { grid-template-columns: repeat(3, 1fr); gap: 32px; } }
+  .passos li { position: relative; display: grid; gap: 10px; align-content: start; }
+  .no {
+    position: relative; z-index: 1;
+    width: 46px; height: 46px; margin-bottom: 8px;
+    display: grid; place-items: center;
+    border: 2px solid; border-radius: 50%;
+    background: var(--preto);
+    font-family: var(--mono); font-size: 1rem; font-weight: 600;
+  }
+  .passos li:nth-child(1) .no { border-color: var(--rosa); color: var(--rosa); }
+  .passos li:nth-child(2) .no { border-color: var(--ciano); color: var(--ciano); }
+  .passos li:nth-child(3) .no { border-color: var(--limao); background: var(--limao); color: #000; }
+  .passos li:not(:last-child)::after { content: ""; position: absolute; top: 22px; left: 58px; right: -20px; height: 2px; }
+  .passos li:nth-child(1)::after { background: linear-gradient(90deg, var(--rosa), var(--ciano)); }
+  .passos li:nth-child(2)::after { background: linear-gradient(90deg, var(--ciano), var(--limao)); }
+  @media (max-width: 799px) {
+    .passos li { grid-template-columns: 46px 1fr; column-gap: 18px; row-gap: 6px; }
+    .no { grid-row: span 2; margin-bottom: 0; }
+    .passos li:not(:last-child)::after { top: 58px; bottom: -24px; left: 22px; right: auto; width: 2px; height: auto; }
+    .passos li:nth-child(1)::after { background: linear-gradient(180deg, var(--rosa), var(--ciano)); }
+    .passos li:nth-child(2)::after { background: linear-gradient(180deg, var(--ciano), var(--limao)); }
+  }
+  .passos h3 { font-size: 1.3rem; font-weight: 750; font-stretch: 108%; line-height: 1.2; letter-spacing: -0.015em; }
+  .passos p { max-width: 30rem; color: var(--suave); }
+
+  /* Preço + terminal */
+  .preco-grade { display: grid; gap: 48px; align-items: center; }
+  @media (min-width: 880px) {
+    .preco-grade { grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: start; }
+    .preco-texto { padding-top: 72px; }
+  }
+  .lead { margin-top: 18px; max-width: 30rem; font-size: 1.12rem; color: var(--suave); }
+  .orcamento { margin-top: 28px; padding-top: 22px; max-width: 30rem; border-top: 1px solid var(--borda); color: var(--suave); }
+  .orcamento a { color: var(--ciano); font-weight: 700; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+  .terminal {
+    width: 100%; max-width: 480px; justify-self: center;
+    background: var(--painel);
+    border: 1px solid #2A2A36; border-radius: 16px; overflow: hidden;
+    font-family: var(--mono); font-size: clamp(.82rem, 3.4vw, .92rem); line-height: 1.6;
+    box-shadow: 0 40px 110px -40px rgba(255, 61, 139, .6);
+  }
+  .t-barra { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-bottom: 1px solid #2A2A36; color: #7C7C8A; font-size: .8rem; }
+  .t-pontos { display: flex; gap: 6px; }
+  .t-pontos i { width: 10px; height: 10px; border-radius: 50%; background: #30303C; }
+  .t-corpo { padding: 22px clamp(18px, 5vw, 26px) 26px; }
+  .t-cmd { color: var(--texto); }
+  .t-prompt { color: var(--rosa); margin-right: 1ch; }
+  .t-itens { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; color: #E4E4EA; }
+  .t-itens li { display: flex; align-items: baseline; gap: 12px; }
+  .t-itens li::before {
+    content: ""; flex: none; width: 10px; height: 5px;
+    border-left: 2px solid var(--limao); border-bottom: 2px solid var(--limao);
+    rotate: -45deg; translate: 0 -5px;
+  }
+  .t-itens .t-aparte { color: var(--apagado); }
+  .t-itens .t-aparte::before { width: 9px; height: 9px; border: 1.5px solid var(--apagado); border-radius: 50%; rotate: 0deg; translate: 0 -1px; }
+  .t-online { margin-top: 16px; display: flex; align-items: center; gap: 10px; color: var(--limao); }
+  .t-online i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--limao); box-shadow: 0 0 0 4px rgba(212, 255, 58, .18); }
+  .t-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; padding-top: 16px; border-top: 1px dashed #3A3A48; color: var(--apagado); }
+  .t-total strong { color: #fff; font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; }
+  .t-pag { color: var(--apagado); font-size: .88em; }
+  .t-botao { width: 100%; margin-top: 22px; }
+
+  /* Dúvidas */
+  .duvidas-grade { display: grid; gap: 28px; align-items: start; }
+  @media (min-width: 880px) { .duvidas-grade { grid-template-columns: 1fr 2fr; gap: 64px; } }
+  .faq details { border-top: 1px solid var(--borda); }
+  .faq details:last-child { border-bottom: 1px solid var(--borda); }
+  .faq summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 20px 0; cursor: pointer; list-style: none;
+    font-size: 1.12rem; font-weight: 650; font-stretch: 104%; line-height: 1.3;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; flex: none; width: 14px; height: 14px; color: var(--ciano);
+    background:
+      linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+    transition: rotate .2s;
+  }
+  .faq details[open] summary::after { rotate: 45deg; }
+  @media (prefers-reduced-motion: reduce) { .faq summary::after { transition: none; } }
+  .faq details p { max-width: 40rem; padding-bottom: 22px; color: var(--suave); }
+
+  /* Chamada final */
+  .chamada { background: var(--limao); color: #000; padding-block: clamp(56px, 8vw, 96px); }
+  .chamada :focus-visible { outline-color: #000; }
+  .chamada-grade { display: grid; gap: 28px; align-items: center; }
+  @media (min-width: 880px) {
+    .chamada-grade { grid-template-columns: 1.15fr 1fr; gap: 48px; }
+    .chamada .acoes { justify-content: end; }
+  }
+  .chamada .botao-principal { background: #000; color: #fff; }
+  .chamada .botao-principal:hover { background: #26262B; }
+  .chamada .botao-whats { color: #000; border-color: #000; }
+  .chamada .botao-whats:hover { background: rgba(0, 0, 0, .07); }
+  .chamada .botao-whats .bolha { color: #000; }
+
+  /* Rodapé */
+  .rodape { color: var(--suave); padding-block: 44px 28px; font-size: .95rem; }
+  .rodape-grade { display: grid; gap: 20px; }
+  @media (min-width: 760px) { .rodape-grade { grid-template-columns: auto 1fr auto; align-items: center; gap: 40px; } }
+  .rodape .link-whats { color: var(--ciano); }
+  .copy { margin-top: 28px; font-size: .85rem; color: var(--apagado); }
+</style>
+</head>
+<body>
+
+<header class="wrap topo" id="topo">
+  <a class="marca" href="#topo">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8.5" r="5.5" fill="#FF3D8B"/><path d="M5 28 16 15.5 27 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Atlante</span>
+  </a>
+  <a class="topo-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">
+    <svg class="bolha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>
+    WhatsApp
+  </a>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Seu site<br> no ar em<br> 48 horas.</h1>
+      <p class="sub">Site profissional de uma página, feito pro celular, com seus serviços, fotos, mapa, horário e botão de WhatsApp. Você manda o material e em até 48 horas úteis ele está no ar.</p>
+      <div class="acoes">
+        <a class="botao botao-principal" data-checkout href="https://pay.kiwify.com.br/SEU-LINK">Quero meu site por R$ 89,90</a>
+        <a class="botao botao-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">
+          <svg class="bolha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>
+          Tirar dúvida no WhatsApp
+        </a>
+      </div>
+      <p class="nota">Pagamento único, sem mensalidade. Pix ou cartão.</p>
+    </div>
+
+    <figure class="vitrine">
+      <div class="leque" role="img" aria-label="Três modelos de site no celular: barbearia, hamburgueria e clínica de estética">
+        <span class="orbita"></span>
+        <div class="celular c1">
+          <div class="tela site-navalha">
+            <i class="ilha"></i>
+            <div class="m-topo"><span class="m-nome">Navalha 22</span><span class="m-menu"></span></div>
+            <div class="m-arte arte-navalha"><b>22</b></div>
+            <div class="m-corpo">
+              <p class="m-titulo">Corte e barba sem fila</p>
+              <ul class="m-lista">
+                <li><span>Corte</span><span>R$ 35</span></li>
+                <li><span>Barba</span><span>R$ 25</span></li>
+                <li><span>Corte + barba</span><span>R$ 50</span></li>
+              </ul>
+              <div class="m-mapa"><i></i></div>
+              <span class="m-botao"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>Agendar no WhatsApp</span>
+              <p class="m-info">Ter a sáb, 9h às 20h</p>
+            </div>
+          </div>
+        </div>
+        <div class="celular c3">
+          <div class="tela site-lume">
+            <i class="ilha"></i>
+            <div class="m-topo"><span class="m-nome">Lume Estética</span><span class="m-menu"></span></div>
+            <div class="m-arte arte-lume"></div>
+            <div class="m-corpo">
+              <p class="m-titulo">Cuidado com a sua pele</p>
+              <ul class="m-lista">
+                <li><span>Limpeza de pele</span><span>R$ 120</span></li>
+                <li><span>Drenagem</span><span>R$ 90</span></li>
+                <li><span>Sobrancelha</span><span>R$ 40</span></li>
+              </ul>
+              <div class="m-mapa"><i></i></div>
+              <span class="m-botao"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>Agendar avaliação</span>
+              <p class="m-info">Seg a sex, 9h às 19h</p>
+            </div>
+          </div>
+        </div>
+        <div class="celular c2">
+          <div class="tela site-brasa">
+            <i class="ilha"></i>
+            <div class="m-topo"><span class="m-nome">Brasa Norte</span><span class="m-menu"></span></div>
+            <div class="m-arte arte-brasa"><i class="pao-cima"></i><i class="alface"></i><i class="queijo"></i><i class="carne"></i><i class="pao-baixo"></i></div>
+            <div class="m-corpo">
+              <p class="m-titulo">Smash na brasa</p>
+              <ul class="m-lista">
+                <li><span>Smash duplo</span><span>R$ 32</span></li>
+                <li><span>Batata rústica</span><span>R$ 18</span></li>
+                <li><span>Combo da casa</span><span>R$ 45</span></li>
+              </ul>
+              <div class="m-mapa"><i></i></div>
+              <span class="m-botao"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>Pedir no WhatsApp</span>
+              <p class="m-info">Entrega até 23h</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Modelos de exemplo. O seu sai com a cara do seu negócio.</figcaption>
+    </figure>
+  </section>
+
+  <section class="secao" id="como-funciona">
+    <div class="wrap">
+      <h2 class="titulo">Como funciona</h2>
+      <p class="intro">Tudo pelo WhatsApp, sem reunião.</p>
+      <ol class="passos">
+        <li>
+          <span class="no" aria-hidden="true">1</span>
+          <h3>Você compra pela Kiwify</h3>
+          <p>R$ 89,90 no Pix ou no cartão, em pagamento único. Depois é só me chamar no WhatsApp.</p>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">2</span>
+          <h3>Manda o material</h3>
+          <p>Logo, fotos, serviços ou cardápio, endereço e horário. Não tem texto pronto? A gente escreve junto.</p>
+        </li>
+        <li>
+          <span class="no" aria-hidden="true">3</span>
+          <h3>Seu site entra no ar</h3>
+          <p>Em até 48 horas úteis depois que o material chega. Você confere, pede os ajustes e eu publico.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao" id="preco">
+    <div class="wrap preco-grade">
+      <div class="preco-texto">
+        <h2 class="titulo">Preço fechado, sem mensalidade.</h2>
+        <p class="lead">Você paga uma vez e não tem cobrança todo mês. O único custo à parte é o domínio .com.br, se você quiser um: cerca de R$ 40 por ano, pago direto no Registro.br.</p>
+        <p class="orcamento">Precisa de mais páginas, loja virtual ou agendamento online? <a data-whatsapp="Oi! Vi a página do Site Profissional em 48h e queria um orçamento de um projeto maior." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Peça um orçamento no WhatsApp</a>.</p>
+      </div>
+
+      <div class="terminal" role="group" aria-label="Resumo do pedido: Site Profissional em 48h">
+        <div class="t-barra" aria-hidden="true"><span class="t-pontos"><i></i><i></i><i></i></span><span>atlante ~ novo-site</span></div>
+        <div class="t-corpo">
+          <p class="t-cmd" aria-hidden="true"><span class="t-prompt">$</span>atlante criar-site --plano 48h</p>
+          <ul class="t-itens">
+            <li>Página única, até 6 seções</li>
+            <li>Botão de WhatsApp</li>
+            <li>Feito pro celular</li>
+            <li>Mapa e horário</li>
+            <li>Cadeado de segurança (https)</li>
+            <li>1 rodada de ajustes</li>
+            <li>Hospedagem sem mensalidade</li>
+            <li class="t-aparte">Domínio .com.br: à parte</li>
+          </ul>
+          <p class="t-online"><i></i>Publicado em seunegocio.pages.dev</p>
+          <div class="t-total"><span>Total</span><strong>R$ 89,90</strong></div>
+          <p class="t-pag">Pagamento único. Pix ou cartão, via Kiwify.</p>
+          <a class="botao botao-principal t-botao" data-checkout href="https://pay.kiwify.com.br/SEU-LINK">Quero meu site</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="duvidas">
+    <div class="wrap duvidas-grade">
+      <h2 class="titulo">Dúvidas comuns</h2>
+      <div class="faq">
+        <details>
+          <summary>O que cabe no site?</summary>
+          <p>Até 6 seções numa página só. Por exemplo: apresentação, serviços ou cardápio com preços, fotos, depoimentos, mapa com horário e contato.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo demora de verdade?</summary>
+          <p>Até 48 horas úteis, contadas a partir do momento em que eu recebo todo o material: logo, fotos, textos, endereço e horário. Se faltar alguma coisa, eu aviso logo.</p>
+        </details>
+        <details>
+          <summary>Tem mensalidade?</summary>
+          <p>Não. Você paga R$ 89,90 uma vez e a hospedagem fica por minha conta, sem cobrança mensal. O único custo opcional é o domínio .com.br.</p>
+        </details>
+        <details>
+          <summary>Preciso ter domínio .com.br?</summary>
+          <p>Não. O site vai ao ar num endereço gratuito, como seunegocio.pages.dev. Se quiser um .com.br, você registra no Registro.br (cerca de R$ 40 por ano) e eu conecto ao site sem cobrar a mais.</p>
+        </details>
+        <details>
+          <summary>Posso usar as fotos do meu Instagram?</summary>
+          <p>Pode. Me manda as fotos ou o @ do perfil e eu escolho as melhores. Só vale foto que é sua ou que você tem direito de usar.</p>
+        </details>
+        <details>
+          <summary>E se eu quiser mudar algo depois?</summary>
+          <p>Uma rodada de ajustes já está inclusa, em até 7 dias depois da entrega. Mudanças depois disso a gente combina pelo WhatsApp.</p>
+        </details>
+        <details>
+          <summary>Já tenho Instagram. Preciso de site?</summary>
+          <p>O Instagram mostra o dia a dia. O site responde rápido o que o cliente quer saber: o que você faz, quanto custa, onde fica e como chamar. E vira um link pra colocar na bio, no Google Maps e no cartão.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamada">
+    <div class="wrap chamada-grade">
+      <h2 class="titulo">Vamos colocar seu negócio no ar?</h2>
+      <div class="acoes">
+        <a class="botao botao-principal" data-checkout href="https://pay.kiwify.com.br/SEU-LINK">Quero meu site por R$ 89,90</a>
+        <a class="botao botao-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">
+          <svg class="bolha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>
+          Tirar dúvida no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap rodape-grade">
+    <a class="marca" href="#topo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8.5" r="5.5" fill="#FF3D8B"/><path d="M5 28 16 15.5 27 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Atlante</span>
+    </a>
+    <p>Sites de uma página para negócios locais.<br>Pagamento processado pela Kiwify.</p>
+    <a class="link-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+  <p class="wrap copy">© 2026 Atlante</p>
+</footer>
+
+</body>
+</html>
