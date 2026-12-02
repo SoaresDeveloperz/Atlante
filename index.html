@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="js">
 <head>
 <meta charset="utf-8">
 <script>
@@ -385,25 +385,169 @@
   @media (min-width: 760px) { .rodape-grade { grid-template-columns: auto 1fr auto; align-items: center; gap: 40px; } }
   .rodape .link-whats { color: var(--ciano); }
   .copy { margin-top: 28px; font-size: .85rem; color: var(--apagado); }
+
+  /* =================== CAMADA TECH / ANIMAÇÕES =================== */
+  .fundo { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .fundo::before {
+    content: ""; position: absolute; inset: -60px;
+    background:
+      linear-gradient(rgba(44, 229, 255, .06) 1px, transparent 1px) 0 0 / 60px 60px,
+      linear-gradient(90deg, rgba(44, 229, 255, .06) 1px, transparent 1px) 0 0 / 60px 60px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%);
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%);
+    animation: grade 14s linear infinite;
+  }
+  @keyframes grade { to { transform: translate(60px, 60px); } }
+  .fundo::after {
+    content: ""; position: absolute; left: var(--mx, 50%); top: var(--my, 20%);
+    width: 620px; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 61, 139, .16), rgba(44, 229, 255, .07) 55%, transparent);
+    transition: left .25s ease-out, top .25s ease-out;
+  }
+  .scanline {
+    position: absolute; left: 0; right: 0; height: 140px;
+    background: linear-gradient(180deg, transparent, rgba(44, 229, 255, .05), transparent);
+    animation: scan 7s linear infinite;
+  }
+  @keyframes scan { from { top: -140px; } to { top: 100%; } }
+
+  .progresso { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--rosa), var(--ciano), var(--limao)); }
+
+  .topo-fixo { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); background: rgba(0, 0, 0, .55); border-bottom: 1px solid rgba(255, 255, 255, .06); }
+  .topo-dir { display: flex; align-items: center; gap: 14px; }
+  .status { display: none; align-items: center; gap: 8px; font-family: var(--mono); font-size: .78rem; color: var(--limao); }
+  @media (min-width: 640px) { .status { display: inline-flex; } }
+  .status i, .selo i { width: 7px; height: 7px; border-radius: 50%; background: var(--limao); animation: pulso 1.8s ease-out infinite; }
+  @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(212, 255, 58, .6); } 100% { box-shadow: 0 0 0 9px rgba(212, 255, 58, 0); } }
+
+  .selo {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px;
+    padding: 6px 14px 6px 10px; border-radius: 999px;
+    border: 1px solid rgba(44, 229, 255, .35); background: rgba(44, 229, 255, .07);
+    font-family: var(--mono); font-size: .8rem; color: var(--ciano);
+  }
+  .hero h1 .grad {
+    background: linear-gradient(90deg, var(--rosa), var(--ciano), var(--limao), var(--rosa));
+    background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: brilho-texto 6s linear infinite;
+  }
+  @keyframes brilho-texto { to { background-position: 300% 0; } }
+  .cursor { display: inline-block; width: .08em; height: .82em; margin-left: .06em; vertical-align: -.04em; background: var(--ciano); animation: pisca 1s steps(1) infinite; }
+  @keyframes pisca { 50% { opacity: 0; } }
+
+  /* Botões com brilho */
+  .botao { position: relative; overflow: hidden; isolation: isolate; transition: background-color .15s, border-color .15s, transform .2s, box-shadow .2s; }
+  .botao::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%);
+    transform: translateX(-120%); transition: transform .7s;
+  }
+  .botao:hover::after { transform: translateX(120%); }
+  .botao-principal { box-shadow: 0 0 0 0 rgba(255, 61, 139, 0), 0 10px 40px -12px rgba(255, 61, 139, .7); }
+  .botao-principal:hover { transform: translateY(-2px); box-shadow: 0 0 0 4px rgba(255, 61, 139, .18), 0 18px 50px -12px rgba(255, 61, 139, .85); }
+
+  /* Vitrine viva */
+  .leque { transform-style: preserve-3d; transition: transform .3s ease-out; transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .leque::before { animation: respira 6s ease-in-out infinite; box-shadow: 0 0 120px 20px rgba(255, 61, 139, .35); }
+  @keyframes respira { 50% { scale: 1.05; } }
+  .orbita { animation: orbita-gira 18s linear infinite; }
+  @keyframes orbita-gira { to { rotate: 346deg; } }
+  .orbita::after { box-shadow: 0 0 18px 4px rgba(212, 255, 58, .7); }
+  .c2 .tela::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .22) 50%, transparent 60%);
+    background-size: 250% 100%; animation: reflexo 5s ease-in-out infinite;
+  }
+  @keyframes reflexo { 0%, 60% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
+  .c2 { animation: flutua 5s ease-in-out infinite; }
+  @keyframes flutua { 50% { transform: translateY(-24px); } }
+
+  /* Faixa de tecnologias */
+  .faixa { border-block: 1px solid var(--borda); background: rgba(14, 14, 19, .7); overflow: hidden; padding-block: 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .faixa-trilho { display: flex; width: max-content; animation: rola 32s linear infinite; }
+  .faixa:hover .faixa-trilho { animation-play-state: paused; }
+  .faixa ul { display: flex; gap: 44px; margin: 0; padding: 0 22px; list-style: none; font-family: var(--mono); font-size: .9rem; color: var(--suave); white-space: nowrap; }
+  .faixa li::before { content: "▹ "; color: var(--ciano); }
+  @keyframes rola { to { transform: translateX(-50%); } }
+
+  /* Números */
+  .numeros { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 0; background: var(--borda); border: 1px solid var(--borda); border-radius: 16px; overflow: hidden; }
+  @media (min-width: 800px) { .numeros { grid-template-columns: repeat(4, 1fr); } }
+  .numero { position: relative; padding: 26px 22px; background: var(--preto); overflow: hidden; }
+  .numero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--hx, 50%) var(--hy, 50%), rgba(44, 229, 255, .14), transparent 60%); opacity: 0; transition: opacity .3s; }
+  .numero:hover::before { opacity: 1; }
+  .numero strong { display: block; font-family: var(--mono); font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+  .numero:nth-child(1) strong { color: var(--rosa); }
+  .numero:nth-child(2) strong { color: var(--ciano); }
+  .numero:nth-child(3) strong { color: var(--limao); }
+  .numero > span { position: relative; display: block; margin-top: 6px; font-size: .92rem; color: var(--suave); }
+  .rotulo { display: inline-block; margin-bottom: 12px; font-family: var(--mono); font-size: .8rem; color: var(--ciano); letter-spacing: .04em; }
+
+  /* Pipeline: linha que se preenche */
+  .passos li:not(:last-child)::after { transform-origin: 0 50%; }
+  .js .passos li:not(:last-child)::after { transform: scaleX(0); transition: transform 1s cubic-bezier(.2, .7, .2, 1) .4s; }
+  .js .passos.visivel li:not(:last-child)::after { transform: none; }
+  @media (max-width: 799px) { .passos li:not(:last-child)::after { transform-origin: 50% 0; } .js .passos li:not(:last-child)::after { transform: scaleY(0); } }
+  .passos li { padding: 22px; border: 1px solid var(--borda); border-radius: 16px; background: rgba(14, 14, 19, .65); transition: border-color .25s, transform .25s; }
+  .passos li:hover { border-color: rgba(44, 229, 255, .45); transform: translateY(-4px); }
+  .passos li:not(:last-child)::after { top: 44px; left: 80px; right: -32px; }
+  @media (max-width: 799px) { .passos li:not(:last-child)::after { top: 80px; left: 44px; right: auto; bottom: -36px; } }
+  .passos .no { box-shadow: 0 0 22px -4px currentColor; }
+
+  /* Terminal animado */
+  .terminal { position: relative; }
+  .terminal::before { content: ""; position: absolute; inset: -1px; border-radius: 16px; padding: 1px; background: conic-gradient(from var(--ang, 0deg), var(--rosa), var(--ciano), var(--limao), var(--rosa)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: borda-gira 6s linear infinite; pointer-events: none; }
+  @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes borda-gira { to { --ang: 360deg; } }
+  .t-pontos i:nth-child(1) { background: #FF5F57; } .t-pontos i:nth-child(2) { background: #FEBC2E; } .t-pontos i:nth-child(3) { background: #28C840; }
+  .t-barra-prog { height: 6px; margin-top: 14px; border-radius: 9px; background: #23232D; overflow: hidden; }
+  .t-barra-prog b { display: block; height: 100%; width: var(--w, 100%); background: linear-gradient(90deg, var(--ciano), var(--limao)); transition: width .15s linear; }
+  .js .terminal:not(.pronto) .t-anim { opacity: 0; transform: translateX(-6px); }
+  .t-anim { transition: opacity .3s, transform .3s; }
+
+  /* Revelar ao rolar */
+  .js .revela { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1), filter .8s; transition-delay: var(--d, 0s); }
+  .js .revela.visivel { opacity: 1; transform: none; filter: none; }
+
+  .faq details { transition: background-color .2s; }
+  .faq summary:hover { color: var(--ciano); }
+  .chamada { position: relative; overflow: hidden; }
+  .chamada::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent 0 22px, rgba(0, 0, 0, .05) 22px 24px); animation: listras 8s linear infinite; pointer-events: none; }
+  @keyframes listras { to { background-position: 136px 0; } }
+  .chamada .wrap { position: relative; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .revela, .js .terminal:not(.pronto) .t-anim { opacity: 1; transform: none; filter: none; }
+    .js .passos li:not(:last-child)::after { transform: none; }
+  }
 </style>
 </head>
 <body>
 
+<div class="fundo" aria-hidden="true"><div class="scanline"></div></div>
+<div class="progresso" aria-hidden="true"></div>
+<div class="topo-fixo">
 <header class="wrap topo" id="topo">
   <a class="marca" href="#topo">
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8.5" r="5.5" fill="#FF3D8B"/><path d="M5 28 16 15.5 27 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>Atlante</span>
   </a>
+  <div class="topo-dir">
+  <span class="status"><i></i>online · aceitando pedidos</span>
   <a class="topo-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">
     <svg class="bolha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>
     WhatsApp
   </a>
+  </div>
 </header>
+</div>
 
 <main>
   <section class="wrap hero">
     <div>
-      <h1>Seu site<br> no ar em<br> 48 horas.</h1>
+      <span class="selo"><i></i>deploy em até 48h úteis</span>
+      <h1>Seu site<br> no ar em<br> <span class="grad" data-scramble>48 horas.</span><span class="cursor" aria-hidden="true"></span></h1>
       <p class="sub">Site profissional de uma página, feito pro celular, com seus serviços, fotos, mapa, horário e botão de WhatsApp. Você manda o material e em até 48 horas úteis ele está no ar.</p>
       <div class="acoes">
         <a class="botao botao-principal" data-checkout href="https://pay.kiwify.com.br/SEU-LINK">Quero meu site por R$ 89,90</a>
@@ -477,11 +621,31 @@
     </figure>
   </section>
 
+  <div class="faixa" aria-label="Tecnologias usadas">
+    <div class="faixa-trilho">
+      <ul><li>HTML5 semântico</li><li>CSS moderno</li><li>Mobile-first</li><li>HTTPS / SSL</li><li>CDN Cloudflare Pages</li><li>SEO on-page</li><li>Google Maps</li><li>Link direto pro WhatsApp</li><li>Carregamento rápido</li><li>Domínio .com.br</li></ul>
+      <ul aria-hidden="true"><li>HTML5 semântico</li><li>CSS moderno</li><li>Mobile-first</li><li>HTTPS / SSL</li><li>CDN Cloudflare Pages</li><li>SEO on-page</li><li>Google Maps</li><li>Link direto pro WhatsApp</li><li>Carregamento rápido</li><li>Domínio .com.br</li></ul>
+    </div>
+  </div>
+
+  <section class="secao" id="specs" style="border-top:0">
+    <div class="wrap">
+      <span class="rotulo revela">// specs</span>
+      <div class="numeros revela">
+        <div class="numero"><strong><span data-conta="48">48</span>h</strong><span>úteis para entrar no ar</span></div>
+        <div class="numero"><strong>R$ <span data-conta="0">0</span>/mês</strong><span>sem mensalidade de hospedagem</span></div>
+        <div class="numero"><strong><span data-conta="100">100</span>%</strong><span>pensado para o celular</span></div>
+        <div class="numero"><strong><span data-conta="6">6</span> seções</strong><span>numa página só, direto ao ponto</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="secao" id="como-funciona">
     <div class="wrap">
-      <h2 class="titulo">Como funciona</h2>
-      <p class="intro">Tudo pelo WhatsApp, sem reunião.</p>
-      <ol class="passos">
+      <span class="rotulo revela">// pipeline</span>
+      <h2 class="titulo revela">Como funciona</h2>
+      <p class="intro revela" style="--d:.1s">Tudo pelo WhatsApp, sem reunião.</p>
+      <ol class="passos revela">
         <li>
           <span class="no" aria-hidden="true">1</span>
           <h3>Você compra pela Kiwify</h3>
@@ -503,28 +667,30 @@
 
   <section class="secao" id="preco">
     <div class="wrap preco-grade">
-      <div class="preco-texto">
+      <div class="preco-texto revela">
+        <span class="rotulo">// preço</span>
         <h2 class="titulo">Preço fechado, sem mensalidade.</h2>
         <p class="lead">Você paga uma vez e não tem cobrança todo mês. O único custo à parte é o domínio .com.br, se você quiser um: cerca de R$ 40 por ano, pago direto no Registro.br.</p>
         <p class="orcamento">Precisa de mais páginas, loja virtual ou agendamento online? <a data-whatsapp="Oi! Vi a página do Site Profissional em 48h e queria um orçamento de um projeto maior." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Peça um orçamento no WhatsApp</a>.</p>
       </div>
 
-      <div class="terminal" role="group" aria-label="Resumo do pedido: Site Profissional em 48h">
+      <div class="terminal revela" style="--d:.15s" role="group" aria-label="Resumo do pedido: Site Profissional em 48h">
         <div class="t-barra" aria-hidden="true"><span class="t-pontos"><i></i><i></i><i></i></span><span>atlante ~ novo-site</span></div>
         <div class="t-corpo">
-          <p class="t-cmd" aria-hidden="true"><span class="t-prompt">$</span>atlante criar-site --plano 48h</p>
-          <ul class="t-itens">
-            <li>Página única, até 6 seções</li>
-            <li>Botão de WhatsApp</li>
-            <li>Feito pro celular</li>
-            <li>Mapa e horário</li>
-            <li>Cadeado de segurança (https)</li>
-            <li>1 rodada de ajustes</li>
-            <li>Hospedagem sem mensalidade</li>
-            <li class="t-aparte">Domínio .com.br: à parte</li>
+          <p class="t-cmd" aria-hidden="true"><span class="t-prompt">$</span><span data-digita>atlante criar-site --plano 48h</span></p>
+          <div class="t-barra-prog" aria-hidden="true"><b></b></div>
+          <ul class="t-itens t-lista">
+            <li class="t-anim">Página única, até 6 seções</li>
+            <li class="t-anim">Botão de WhatsApp</li>
+            <li class="t-anim">Feito pro celular</li>
+            <li class="t-anim">Mapa e horário</li>
+            <li class="t-anim">Cadeado de segurança (https)</li>
+            <li class="t-anim">1 rodada de ajustes</li>
+            <li class="t-anim">Hospedagem sem mensalidade</li>
+            <li class="t-aparte t-anim">Domínio .com.br: à parte</li>
           </ul>
-          <p class="t-online"><i></i>Publicado em seunegocio.pages.dev</p>
-          <div class="t-total"><span>Total</span><strong>R$ 89,90</strong></div>
+          <p class="t-online t-anim"><i></i>Publicado em seunegocio.pages.dev</p>
+          <div class="t-total t-anim"><span>Total</span><strong>R$ 89,90</strong></div>
           <p class="t-pag">Pagamento único. Pix ou cartão, via Kiwify.</p>
           <a class="botao botao-principal t-botao" data-checkout href="https://pay.kiwify.com.br/SEU-LINK">Quero meu site</a>
         </div>
@@ -534,8 +700,8 @@
 
   <section class="secao" id="duvidas">
     <div class="wrap duvidas-grade">
-      <h2 class="titulo">Dúvidas comuns</h2>
-      <div class="faq">
+      <h2 class="titulo revela"><span class="rotulo" style="display:block">// faq</span>Dúvidas comuns</h2>
+      <div class="faq revela" style="--d:.1s">
         <details>
           <summary>O que cabe no site?</summary>
           <p>Até 6 seções numa página só. Por exemplo: apresentação, serviços ou cardápio com preços, fotos, depoimentos, mapa com horário e contato.</p>
@@ -570,7 +736,7 @@
 
   <section class="chamada">
     <div class="wrap chamada-grade">
-      <h2 class="titulo">Vamos colocar seu negócio no ar?</h2>
+      <h2 class="titulo revela">Vamos colocar seu negócio no ar?</h2>
       <div class="acoes">
         <a class="botao botao-principal" data-checkout href="https://pay.kiwify.com.br/SEU-LINK">Quero meu site por R$ 89,90</a>
         <a class="botao botao-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">
@@ -594,5 +760,106 @@
   <p class="wrap copy">© 2026 Atlante</p>
 </footer>
 
+<script>
+(function () {
+  var reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var raiz = document.documentElement;
+
+  // Barra de progresso + brilho que segue o cursor
+  var barra = document.querySelector(".progresso");
+  function aoRolar() {
+    var max = raiz.scrollHeight - innerHeight;
+    barra.style.setProperty("--p", max > 0 ? scrollY / max : 0);
+  }
+  addEventListener("scroll", aoRolar, { passive: true }); aoRolar();
+  var fundo = document.querySelector(".fundo");
+  addEventListener("pointermove", function (e) {
+    fundo.style.setProperty("--mx", e.clientX + "px");
+    fundo.style.setProperty("--my", e.clientY + "px");
+  }, { passive: true });
+
+  // Brilho nos cards de números
+  document.querySelectorAll(".numero").forEach(function (el) {
+    el.addEventListener("pointermove", function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty("--hx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--hy", (e.clientY - r.top) + "px");
+    });
+  });
+
+  if (reduz) { document.querySelectorAll(".terminal").forEach(function (t) { t.classList.add("pronto"); }); return; }
+
+  // Título com efeito "decodificando"
+  var chars = "01<>/{}#$%&*+=ABCDEFXYZ";
+  document.querySelectorAll("[data-scramble]").forEach(function (el) {
+    var final = el.textContent, quadro = 0, total = 28;
+    (function passo() {
+      var out = "";
+      for (var i = 0; i < final.length; i++) {
+        out += (final[i] === " " || i < (quadro / total) * final.length) ? final[i] : chars[Math.floor(Math.random() * chars.length)];
+      }
+      el.textContent = out;
+      if (quadro++ < total) setTimeout(passo, 40); else el.textContent = final;
+    })();
+  });
+
+  // Parallax 3D na vitrine
+  var leque = document.querySelector(".leque"), vitrine = document.querySelector(".vitrine");
+  if (leque && matchMedia("(pointer: fine)").matches) {
+    vitrine.addEventListener("pointermove", function (e) {
+      var r = vitrine.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      leque.style.setProperty("--ry", (x * 14) + "deg");
+      leque.style.setProperty("--rx", (-y * 10) + "deg");
+    });
+    vitrine.addEventListener("pointerleave", function () {
+      leque.style.setProperty("--ry", "0deg"); leque.style.setProperty("--rx", "0deg");
+    });
+  }
+
+  // Contadores
+  function conta(el) {
+    var alvo = +el.dataset.conta, t0 = null;
+    if (!alvo) return;
+    (function quadro(t) {
+      if (!t0) t0 = t;
+      var k = Math.min((t - t0) / 1400, 1);
+      el.textContent = Math.round(alvo * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(quadro);
+    })(performance.now());
+  }
+
+  // Terminal: digita o comando, carrega e lista os itens
+  function rodaTerminal(t) {
+    var cmd = t.querySelector("[data-digita]"), texto = cmd.textContent, i = 0;
+    var prog = t.querySelector(".t-barra-prog b"), itens = t.querySelectorAll(".t-anim");
+    cmd.textContent = ""; prog.style.setProperty("--w", "0%");
+    (function digita() {
+      cmd.textContent = texto.slice(0, ++i);
+      if (i < texto.length) return setTimeout(digita, 38);
+      var p = 0;
+      (function carrega() {
+        p += 4; prog.style.setProperty("--w", p + "%");
+        if (p < 100) return setTimeout(carrega, 22);
+        t.classList.add("pronto");
+        itens.forEach(function (li, n) { li.style.transitionDelay = (n * 70) + "ms"; });
+      })();
+    })();
+  }
+
+  // Revelar ao rolar
+  var obs = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      el.classList.add("visivel");
+      el.querySelectorAll("[data-conta]").forEach(conta);
+      if (el.classList.contains("terminal")) rodaTerminal(el);
+      obs.unobserve(el);
+    });
+  }, { threshold: .2 });
+  document.querySelectorAll(".revela").forEach(function (el) { obs.observe(el); });
+})();
+</script>
 </body>
 </html>
