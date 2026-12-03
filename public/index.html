@@ -18,15 +18,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Site Profissional em 48h | Atlante</title>
-<meta name="description" content="Site de uma página para o seu negócio, feito para o celular, com botão de WhatsApp, mapa e horário. No ar em até 48 horas úteis por R$ 89,90, sem mensalidade.">
+<meta name="description" content="Site de uma página para o seu negócio, feito para o celular, com botão de WhatsApp, mapa e horário. No ar em até 48 horas úteis. De R$ 199,90 por R$ 99,90 no lançamento, sem mensalidade.">
 <meta property="og:title" content="Site Profissional em 48h | Atlante">
-<meta property="og:description" content="Site de uma página para o seu negócio, com botão de WhatsApp, mapa e horário. R$ 89,90, sem mensalidade.">
+<meta property="og:description" content="Site de uma página para o seu negócio, com botão de WhatsApp, mapa e horário. De R$ 199,90 por R$ 99,90 no lançamento, sem mensalidade.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://atlante.marcusbellodev.workers.dev/">
 <meta property="og:image" content="https://atlante.marcusbellodev.workers.dev/capa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Seu site no ar em 48 horas. R$ 89,90, pagamento único, sem mensalidade.">
+<meta property="og:image:alt" content="Seu site no ar em 48 horas. De R$ 199,90 por R$ 99,90, pagamento único, sem mensalidade.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://atlante.marcusbellodev.workers.dev/">
@@ -534,6 +534,14 @@
   @keyframes assina { to { clip-path: inset(-10% -10% -10% -10%); } }
   @keyframes risca { to { transform: scaleX(1); } }
   @keyframes ponto { from { transform: scale(0); } to { transform: scale(1); } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .t-precos { display: flex; align-items: baseline; gap: 12px; }
+  .t-precos s { color: var(--apagado); font-size: 1rem; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; }
+  .t-promo { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 6px; color: var(--limao); font-size: .85em; }
+  .t-promo b { padding: 1px 8px; border-radius: 6px; background: var(--limao); color: #000; font-weight: 600; }
+  .nota s { text-decoration-color: var(--rosa); text-decoration-thickness: 2px; }
+  .nota strong { color: var(--texto); }
+  .selo-promo { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 6px; background: rgba(212, 255, 58, .14); color: var(--limao); font-family: var(--mono); font-size: .78rem; vertical-align: 1px; }
 </style>
 </head>
 <body>
@@ -563,13 +571,13 @@
       <h1>Seu site<br> no ar em<br> <span class="grad" data-scramble>48 horas.</span><span class="cursor" aria-hidden="true"></span></h1>
       <p class="sub">Site profissional de uma página, feito pro celular, com seus serviços, fotos, mapa, horário e botão de WhatsApp. Você manda o material e em até 48 horas úteis ele está no ar.</p>
       <div class="acoes">
-        <a class="botao botao-principal" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 89,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site por R$ 89,90</a>
+        <a class="botao botao-principal" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 99,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site por R$ 99,90</a>
         <a class="botao botao-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">
           <svg class="bolha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>
           Tirar dúvida no WhatsApp
         </a>
       </div>
-      <p class="nota">Pagamento único no Pix, sem mensalidade.</p>
+      <p class="nota"><span class="selo-promo">lançamento</span> De <s>R$ 199,90</s> por <strong>R$ 99,90</strong>. Pagamento único no Pix, sem mensalidade.</p>
     </div>
 
     <figure class="vitrine">
@@ -662,7 +670,7 @@
         <li>
           <span class="no" aria-hidden="true">1</span>
           <h3>Você me chama no WhatsApp</h3>
-          <p>Confirma o pedido e paga R$ 89,90 no Pix, em pagamento único. Sem cadastro e sem intermediário.</p>
+          <p>Confirma o pedido e paga R$ 99,90 no Pix, em pagamento único. Sem cadastro e sem intermediário.</p>
         </li>
         <li>
           <span class="no" aria-hidden="true">2</span>
@@ -687,7 +695,7 @@
         <div class="sob-medida">
           <span class="sm-tag">sob medida · valor a combinar</span>
           <h3>Quer algo exclusivo?</h3>
-          <p>O plano de R$ 89,90 usa uma estrutura pronta e testada, personalizada com o seu logo, cores, fotos e textos. Se você quer um layout criado do zero, várias páginas, loja virtual, agendamento online ou animações sob medida, a gente monta um projeto à parte.</p>
+          <p>O plano de R$ 99,90 usa uma estrutura pronta e testada, personalizada com o seu logo, cores, fotos e textos. Se você quer um layout criado do zero, várias páginas, loja virtual, agendamento online ou animações sob medida, a gente monta um projeto à parte.</p>
           <a class="sm-link" data-whatsapp="Oi! Vi a página do Site Profissional em 48h e queria um orçamento de um projeto sob medida." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Pedir orçamento no WhatsApp <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -709,9 +717,10 @@
             <li class="t-aparte t-anim">Domínio .com.br: à parte</li>
           </ul>
           <p class="t-online t-anim"><i></i>Publicado em seunegocio.pages.dev</p>
-          <div class="t-total t-anim"><span>Total</span><strong>R$ 89,90</strong></div>
+          <div class="t-total t-anim"><span>Total</span><span class="t-precos"><s><span class="sr">de </span>R$ 199,90</s><strong><span class="sr">por </span>R$ 99,90</strong></span></div>
+          <p class="t-promo t-anim"><b>-50%</b> preço de lançamento</p>
           <p class="t-pag">Pagamento único no Pix, direto pelo WhatsApp.</p>
-          <a class="botao botao-principal t-botao" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 89,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site</a>
+          <a class="botao botao-principal t-botao" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 99,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site</a>
         </div>
       </div>
     </div>
@@ -722,7 +731,7 @@
       <h2 class="titulo revela"><span class="rotulo" style="display:block">// faq</span>Dúvidas comuns</h2>
       <div class="faq revela" style="--d:.1s">
         <details>
-          <summary>Por que custa só R$ 89,90?</summary>
+          <summary>Por que custa só R$ 99,90?</summary>
           <p>Porque eu parto de uma estrutura pronta e testada e personalizo com a cara do seu negócio: logo, cores, fotos, textos, mapa e WhatsApp. Assim fica rápido e acessível. Se você quer um layout exclusivo, criado do zero, isso é um projeto sob medida, com valor a combinar pelo WhatsApp.</p>
         </details>
         <details>
@@ -735,7 +744,7 @@
         </details>
         <details>
           <summary>Tem mensalidade?</summary>
-          <p>Não. Você paga R$ 89,90 uma vez e a hospedagem fica por minha conta, sem cobrança mensal. O único custo opcional é o domínio .com.br.</p>
+          <p>Não. Você paga R$ 99,90 uma vez e a hospedagem fica por minha conta, sem cobrança mensal. O único custo opcional é o domínio .com.br.</p>
         </details>
         <details>
           <summary>Preciso ter domínio .com.br?</summary>
@@ -761,7 +770,7 @@
     <div class="wrap chamada-grade">
       <h2 class="titulo revela">Vamos colocar seu negócio no ar?</h2>
       <div class="acoes">
-        <a class="botao botao-principal" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 89,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site por R$ 89,90</a>
+        <a class="botao botao-principal" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 99,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site por R$ 99,90</a>
         <a class="botao botao-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">
           <svg class="bolha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>
           Tirar dúvida no WhatsApp
