@@ -307,8 +307,6 @@
     .preco-texto { padding-top: 72px; }
   }
   .lead { margin-top: 18px; max-width: 30rem; font-size: 1.12rem; color: var(--suave); }
-  .orcamento { margin-top: 28px; padding-top: 22px; max-width: 30rem; border-top: 1px solid var(--borda); color: var(--suave); }
-  .orcamento a { color: var(--ciano); font-weight: 700; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 
   .terminal {
     width: 100%; max-width: 480px; justify-self: center;
@@ -517,6 +515,14 @@
     .js .revela, .js .terminal:not(.pronto) .t-anim { opacity: 1; transform: none; filter: none; }
     .js .passos li:not(:last-child)::after { transform: none; }
   }
+  .sob-medida { margin-top: 32px; padding: 24px; max-width: 32rem; border: 1px dashed rgba(44, 229, 255, .4); border-radius: 16px; background: rgba(44, 229, 255, .04); transition: border-color .25s, background-color .25s; }
+  .sob-medida:hover { border-color: var(--ciano); background: rgba(44, 229, 255, .08); }
+  .sm-tag { font-family: var(--mono); font-size: .78rem; color: var(--ciano); }
+  .sob-medida h3 { margin-top: 8px; font-size: 1.3rem; font-weight: 750; font-stretch: 108%; letter-spacing: -0.015em; }
+  .sob-medida p { margin-top: 8px; color: var(--suave); }
+  .sm-link { display: inline-flex; gap: 8px; margin-top: 14px; color: var(--ciano); font-weight: 700; text-decoration: none; }
+  .sm-link span { transition: transform .2s; }
+  .sm-link:hover span { transform: translateX(4px); }
 </style>
 </head>
 <body>
@@ -667,7 +673,12 @@
         <span class="rotulo">// preço</span>
         <h2 class="titulo">Preço fechado, sem mensalidade.</h2>
         <p class="lead">Você paga uma vez e não tem cobrança todo mês. O único custo à parte é o domínio .com.br, se você quiser um: cerca de R$ 40 por ano, pago direto no Registro.br.</p>
-        <p class="orcamento">Precisa de mais páginas, loja virtual ou agendamento online? <a data-whatsapp="Oi! Vi a página do Site Profissional em 48h e queria um orçamento de um projeto maior." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Peça um orçamento no WhatsApp</a>.</p>
+        <div class="sob-medida">
+          <span class="sm-tag">sob medida · valor a combinar</span>
+          <h3>Quer algo exclusivo?</h3>
+          <p>O plano de R$ 89,90 usa uma estrutura pronta e testada, personalizada com o seu logo, cores, fotos e textos. Se você quer um layout criado do zero, várias páginas, loja virtual, agendamento online ou animações sob medida, a gente monta um projeto à parte.</p>
+          <a class="sm-link" data-whatsapp="Oi! Vi a página do Site Profissional em 48h e queria um orçamento de um projeto sob medida." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Pedir orçamento no WhatsApp <span aria-hidden="true">→</span></a>
+        </div>
       </div>
 
       <div class="terminal revela" style="--d:.15s" role="group" aria-label="Resumo do pedido: Site Profissional em 48h">
@@ -676,6 +687,7 @@
           <p class="t-cmd" aria-hidden="true"><span class="t-prompt">$</span><span data-digita>atlante criar-site --plano 48h</span></p>
           <div class="t-barra-prog" aria-hidden="true"><b></b></div>
           <ul class="t-itens t-lista">
+            <li class="t-anim">Modelo pronto, com a cara da sua marca</li>
             <li class="t-anim">Página única, até 6 seções</li>
             <li class="t-anim">Botão de WhatsApp</li>
             <li class="t-anim">Feito pro celular</li>
@@ -698,6 +710,10 @@
     <div class="wrap duvidas-grade">
       <h2 class="titulo revela"><span class="rotulo" style="display:block">// faq</span>Dúvidas comuns</h2>
       <div class="faq revela" style="--d:.1s">
+        <details>
+          <summary>Por que custa só R$ 89,90?</summary>
+          <p>Porque eu parto de uma estrutura pronta e testada e personalizo com a cara do seu negócio: logo, cores, fotos, textos, mapa e WhatsApp. Assim fica rápido e acessível. Se você quer um layout exclusivo, criado do zero, isso é um projeto sob medida, com valor a combinar pelo WhatsApp.</p>
+        </details>
         <details>
           <summary>O que cabe no site?</summary>
           <p>Até 6 seções numa página só. Por exemplo: apresentação, serviços ou cardápio com preços, fotos, depoimentos, mapa com horário e contato.</p>
