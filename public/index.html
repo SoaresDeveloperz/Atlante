@@ -5,28 +5,66 @@
 <script>
   /* ===================== EDITE AQUI ===================== */
   const WHATSAPP = "5524992258424";                         // 55 + DDD + número, só números (ex.: 5524999999999)
+  const FIM_LANCAMENTO = "2026-12-31T23:59:59-03:00";       // fim do preço de lançamento (horário de Brasília)
+  const PRECO_LANCAMENTO = "R$ 99,90";
+  const PRECO_CHEIO = "R$ 199,90";                          // preço que passa a valer depois do prazo
   /* ====================================================== */
   const MENSAGEM_PADRAO = "Oi! Vi a página do Site Profissional em 48h e tenho uma dúvida.";
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function lancamentoAcabou() { return Date.now() >= new Date(FIM_LANCAMENTO).getTime(); }
+
+  // Depois do prazo: tira tudo que é de lançamento e troca o preço em textos e mensagens
+  function encerraLancamento() {
+    document.querySelectorAll("[data-so-lancamento]").forEach(function (el) { el.remove(); });
+    var andador = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), no;
+    while ((no = andador.nextNode())) {
+      if (no.nodeValue.indexOf(PRECO_LANCAMENTO) > -1) no.nodeValue = no.nodeValue.split(PRECO_LANCAMENTO).join(PRECO_CHEIO);
+    }
+    document.querySelectorAll("[data-whatsapp]").forEach(function (a) {
+      a.setAttribute("data-whatsapp", a.getAttribute("data-whatsapp").split(PRECO_LANCAMENTO).join(PRECO_CHEIO));
+    });
+  }
+
+  function montaLinksWhatsapp() {
     document.querySelectorAll("[data-whatsapp]").forEach(function (a) {
       var msg = a.getAttribute("data-whatsapp") || MENSAGEM_PADRAO;
       a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
     });
+  }
+
+  // Contagem regressiva da faixa do topo
+  function iniciaContador() {
+    var el = document.getElementById("contador");
+    if (!el) return;
+    var fim = new Date(FIM_LANCAMENTO).getTime();
+    var dois = function (n) { return String(n).padStart(2, "0"); };
+    (function tique() {
+      var falta = fim - Date.now();
+      if (falta <= 0) { encerraLancamento(); montaLinksWhatsapp(); return; }
+      var s = Math.floor(falta / 1000);
+      var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+      el.textContent = (d ? d + "d " : "") + dois(h) + "h " + dois(m) + "m " + dois(s % 60) + "s";
+      setTimeout(tique, 1000 - (Date.now() % 1000));
+    })();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (lancamentoAcabou()) encerraLancamento(); else iniciaContador();
+    montaLinksWhatsapp();
   });
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Site Profissional em 48h | Atlante</title>
-<meta name="description" content="Site de uma página para o seu negócio, feito para o celular, com botão de WhatsApp, mapa e horário. No ar em até 48 horas úteis por R$ 89,90, sem mensalidade.">
+<meta name="description" content="Site de uma página para o seu negócio, feito para o celular, com botão de WhatsApp, mapa e horário. No ar em até 48 horas úteis. De R$ 199,90 por R$ 99,90 no lançamento, sem mensalidade.">
 <meta property="og:title" content="Site Profissional em 48h | Atlante">
-<meta property="og:description" content="Site de uma página para o seu negócio, com botão de WhatsApp, mapa e horário. R$ 89,90, sem mensalidade.">
+<meta property="og:description" content="Site de uma página para o seu negócio, com botão de WhatsApp, mapa e horário. De R$ 199,90 por R$ 99,90 no lançamento, sem mensalidade.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://atlante.marcusbellodev.workers.dev/">
 <meta property="og:image" content="https://atlante.marcusbellodev.workers.dev/capa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Seu site no ar em 48 horas. R$ 89,90, pagamento único, sem mensalidade.">
+<meta property="og:image:alt" content="Seu site no ar em 48 horas. De R$ 199,90 por R$ 99,90, pagamento único, sem mensalidade.">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://atlante.marcusbellodev.workers.dev/">
@@ -534,6 +572,22 @@
   @keyframes assina { to { clip-path: inset(-10% -10% -10% -10%); } }
   @keyframes risca { to { transform: scaleX(1); } }
   @keyframes ponto { from { transform: scale(0); } to { transform: scale(1); } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .t-precos { display: flex; align-items: baseline; gap: 12px; }
+  .t-precos s { color: var(--apagado); font-size: 1rem; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; }
+  .t-promo { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 6px; color: var(--limao); font-size: .85em; }
+  .t-promo b { padding: 1px 8px; border-radius: 6px; background: var(--limao); color: #000; font-weight: 600; }
+  .nota s { text-decoration-color: var(--rosa); text-decoration-thickness: 2px; }
+  .nota strong { color: var(--texto); }
+  .selo-promo { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 6px; background: rgba(212, 255, 58, .14); color: var(--limao); font-family: var(--mono); font-size: .78rem; vertical-align: 1px; }
+  .faixa-promo { background: linear-gradient(90deg, rgba(255, 61, 139, .22), rgba(44, 229, 255, .14), rgba(212, 255, 58, .16)); border-bottom: 1px solid rgba(255, 255, 255, .08); font-family: var(--mono); font-size: .82rem; }
+  .faixa-promo-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; padding-block: 7px; text-align: center; }
+  .faixa-promo s { color: var(--suave); text-decoration-color: var(--rosa); text-decoration-thickness: 2px; }
+  .faixa-promo b { color: var(--limao); font-weight: 600; }
+  .faixa-promo time { display: inline-block; min-width: 15ch; padding: 1px 8px; border-radius: 6px; background: rgba(0, 0, 0, .55); color: #fff; font-variant-numeric: tabular-nums; text-align: left; }
+  .fp-raio { color: var(--limao); }
+  @media (prefers-reduced-motion: no-preference) { .fp-raio { animation: pisca 1.6s steps(1) infinite; } }
+  @media (max-width: 560px) { .fp-rotulo, .fp-sep { display: none; } .faixa-promo-in { gap: 4px 8px; } }
 </style>
 </head>
 <body>
@@ -541,6 +595,14 @@
 <div class="fundo" aria-hidden="true"><div class="scanline"></div></div>
 <div class="progresso" aria-hidden="true"></div>
 <div class="topo-fixo">
+<div class="faixa-promo" data-so-lancamento>
+  <div class="wrap faixa-promo-in">
+    <span class="fp-raio" aria-hidden="true">⚡</span>
+    <span><span class="fp-rotulo">Preço de lançamento: </span><s>R$ 199,90</s> <b>R$ 99,90</b></span>
+    <span class="fp-sep" aria-hidden="true">·</span>
+    <span>acaba em <time id="contador" datetime="2026-12-31T23:59:59-03:00">31/12 às 23h59</time></span>
+  </div>
+</div>
 <header class="wrap topo" id="topo">
   <a class="marca" href="#topo" aria-label="MFB Atlante, voltar ao topo">
     <svg class="rubrica rubrica-anim" viewBox="-2 -2 256.5 101.6" aria-hidden="true"><path class="r-letras" fill="currentColor" d="M112.4 2.8L112.4 2.8L113.8 3.2Q114.5 3.2 115.5 2.2Q116.5 1.1 117.3 1.1Q118 1.1 119.4 2.0Q120.8 2.8 120.8 3.5L120.8 3.5Q120.8 5.1 113.5 14.0Q106.2 22.8 97.5 32.9Q88.8 43 81.5 53.3Q74.2 63.5 74.2 67.5L74.2 67.5Q74.2 74.3 75.2 77.9L75.2 77.9L75.5 78.9Q75.5 79.6 73.8 79.6Q72.1 79.6 71.2 79.4Q70.2 79.1 68.9 78.3L68.9 78.3Q66.5 76.7 65.5 69.8L65.5 69.8Q65.5 66.5 66.1 63.7Q66.7 60.8 69.0 56.8Q71.2 52.8 73.3 49.6Q75.5 46.4 80.9 39.9L80.9 39.9Q88 31.4 96.8 21.5Q105.6 11.7 106.5 10.8Q107.3 9.8 107.3 9.6Q107.3 9.4 101.7 14.5Q96 19.5 82.2 32.5Q68.3 45.5 65 49.4L65 49.4Q51.9 64.4 48.9 68.9L48.9 68.9Q48.4 70.2 47.2 70.2Q45.9 70.2 44.9 68.5L44.9 68.5Q43.2 65.6 43.2 61.2L43.2 61.2Q45.2 53.9 51 42.8Q56.8 31.6 63.9 20.8L63.9 20.8L68.6 14.7Q69.3 13.6 69.3 13.3L69.3 13.3L69.2 13.2Q69.1 13.2 61.5 21.4Q53.9 29.6 52.5 31.2L52.5 31.2L31.1 54.6Q18.4 68.5 12.8 71.4L12.8 71.4Q3.1 74.6 1.1 75L1.1 75Q0 75 0 74.6Q0 74.2 1 73.3L1 73.3Q15.6 58.4 19.3 54.8L19.3 54.8Q20.1 54.3 32.4 42.3Q44.7 30.2 58.8 17.3Q72.8 4.4 78.7 1.2L78.7 1.2Q82.6 0 84.6 0Q86.5 0 86.5 1.1L86.5 1.1Q86.5 1.8 85.6 2.7L85.6 2.7Q70.5 24.3 67.9 30L67.9 30L61.8 41.5Q61.5 42.2 61.5 42.5L61.5 42.5Q61.5 43.1 61.7 42.9L61.7 42.9Q69.6 36.5 82.5 24.9Q95.3 13.3 102.1 8.0Q108.9 2.8 112.4 2.8ZM99.5 20.1Q97.8 18.4 97.8 16.9Q97.8 15.4 98.7 14.6Q99.6 13.9 101.1 13.2Q102.6 12.5 104.3 11.9Q106 11.2 108 10.6Q110 10.1 111.4 9.7L111.4 9.7Q115.4 8.6 116.5 8.6Q117.6 8.6 117.6 9Q117.6 9.4 116.9 10Q116.2 10.6 116.2 10.7Q116.2 10.8 116.6 10.8Q116.9 10.8 117.5 10.6L117.5 10.6Q136.7 6.6 154.7 6.6Q172.6 6.6 179.5 12.4L179.5 12.4Q179.7 12.6 180.8 13.5L180.8 13.5Q183.3 15.9 183.3 16.2L183.3 16.2Q183.3 17.1 181.2 17.1L181.2 17.1Q156.9 17.1 140.9 18.8L140.9 18.8Q139.3 18.8 139.3 19.3L139.3 19.3Q139.3 19.5 140 20.0Q140.7 20.4 140.7 21.3Q140.7 22.2 139.4 23L139.4 23L126.7 34.7Q125.9 35.2 125.9 35.6Q125.9 35.9 126.6 35.9L126.6 35.9L128.2 35.7Q132.8 35.3 136.9 35.3L136.9 35.3Q151.9 35.3 151.9 42L151.9 42Q151.9 42.5 151.8 42.7Q151.6 42.8 149.2 43.0Q146.7 43.1 132.8 45.1Q118.8 47.1 116.6 47.8Q114.4 48.5 113.2 49.8L113.2 49.8Q100.3 66.7 98.7 70.8L98.7 70.8Q98.6 70.8 98.4 72.4Q98.1 74 97.9 74L97.9 74Q97 74 94.3 72.3Q91.6 70.5 91.6 69.1Q91.6 67.7 92.0 66.4Q92.3 65.1 92.9 63.5Q93.4 61.8 96.2 57.1Q98.9 52.3 103 48L103 48Q103.2 48 103.2 47.7Q103.2 47.3 102 45.0Q100.8 42.8 100.8 42.4L100.8 42.4Q100.8 40.4 102.2 39.9Q103.6 39.3 110.5 38.1L110.5 38.1L111.8 37.9L111.9 37.9Q112.7 37.9 115 35.6L115 35.6Q130.5 21.8 133.2 20.4L133.2 20.4Q134.2 19.9 134.2 19.6Q134.2 19.3 133.6 19.3Q133 19.3 132.6 19.4L132.6 19.4Q115.6 21.8 104.1 21.8L104.1 21.8Q101.1 21.8 99.5 20.1ZM164 14.5Q173.7 7.9 186.1 4Q198.5 0.1 206.6 0.1Q214.7 0.1 219.7 1.8Q224.6 3.6 226.8 6.3L226.8 6.3Q230.5 10.9 230.5 14.3L230.5 14.3Q230.5 18.4 224.8 23.9L224.8 23.9Q221.9 26.7 216.6 30.1L216.6 30.1L215.5 30.7Q214.8 30.9 214.8 31.3L214.8 31.3L215.4 31.8Q219.3 33.4 221.4 35.6Q223.4 37.8 223.4 42.1L223.4 42.1Q223.4 48 218.2 53.4Q212.9 58.7 205.8 62.0Q198.7 65.2 192.5 67.1Q186.3 69 183.7 69Q181 69 178.9 68.4Q176.8 67.7 175.5 66.8L175.5 66.8Q172.8 64.9 171.7 62.9L171.7 62.9Q171.3 62.4 171 62.4L171 62.4Q170.3 62.4 168.4 66.8Q166.5 71.2 166.4 71.2L166.4 71.2L166.4 71.1Q166.1 72.1 165.4 72.1L165.4 72.1Q163.8 72.1 162.3 69.2Q160.9 66.2 160.9 64.5Q160.9 62.9 162.9 59.0Q164.9 55 166.9 52.2L166.9 52.2L168.9 49.4Q171.2 44.4 187.9 28.5Q204.6 12.6 206.8 12.6L206.8 12.6Q207.8 12.6 208.5 13.3Q209.1 13.9 209.5 15.2L209.5 15.2Q209.5 16 208.6 16.5L208.6 16.5L194.5 31.7Q194.3 32.1 194.3 32.3Q194.3 32.4 194.6 32.4L194.6 32.4Q196.8 32.4 204.6 29Q212.4 25.6 219.8 20.7Q227.1 15.8 227.1 12.6L227.1 12.6Q227.1 9.1 213.1 9.1L213.1 9.1Q204.2 9.1 195.6 11.0Q186.9 13 180.8 15.8Q174.6 18.5 169.7 21.5Q164.8 24.5 162.4 26.7Q160 28.9 160 29.5Q160 30.1 160.5 30.1L160.5 30.1Q163.7 30.1 171.1 26.6Q178.4 23.2 180 22.0Q181.6 20.9 182.1 20.9Q182.5 20.9 182.8 21.4L182.8 21.4Q179.1 27.5 172.7 31.8Q166.2 36 162.6 36Q159 36 156.7 33.1Q154.3 30.1 154.3 27.9L154.3 27.9Q154.3 21.2 164 14.5ZM218.5 38.2L218.5 38.2Q218.5 37.2 217.3 36.6Q216 36 214.7 35.9L214.7 35.9L213.4 35.9Q207.1 35.9 197.4 38.7L197.4 38.7Q194.1 39.6 193.3 39.6Q192.5 39.6 192.0 39Q191.4 38.4 191.2 37.9Q190.9 37.3 190.4 37.3L190.4 37.3Q189.8 37.3 189.1 38L189.1 38L171.8 61.1L171.8 61.2Q172.3 62.1 173.8 62.1L173.8 62.1L175 62.1Q182.5 62.1 192.9 58.0Q203.3 53.8 210.9 48.0Q218.5 42.3 218.5 38.2Z"/><path class="r-traco" fill="#FF3D8B" d="M0.0 89.6 C 69.1 81.4, 161.3 69.4, 230.5 71.6 C 161.3 77.8, 69.1 89.8, 0.0 89.6 Z"/><circle class="r-ponto" cx="242.5" cy="67.6" r="6.5" fill="#FF3D8B"/></svg>
@@ -563,13 +625,13 @@
       <h1>Seu site<br> no ar em<br> <span class="grad" data-scramble>48 horas.</span><span class="cursor" aria-hidden="true"></span></h1>
       <p class="sub">Site profissional de uma página, feito pro celular, com seus serviços, fotos, mapa, horário e botão de WhatsApp. Você manda o material e em até 48 horas úteis ele está no ar.</p>
       <div class="acoes">
-        <a class="botao botao-principal" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 89,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site por R$ 89,90</a>
+        <a class="botao botao-principal" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 99,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site por R$ 99,90</a>
         <a class="botao botao-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">
           <svg class="bolha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>
           Tirar dúvida no WhatsApp
         </a>
       </div>
-      <p class="nota">Pagamento único no Pix, sem mensalidade.</p>
+      <p class="nota"><span data-so-lancamento><span class="selo-promo">lançamento</span> De <s>R$ 199,90</s> por </span><strong>R$ 99,90</strong>. Pagamento único no Pix, sem mensalidade.</p>
     </div>
 
     <figure class="vitrine">
@@ -662,7 +724,7 @@
         <li>
           <span class="no" aria-hidden="true">1</span>
           <h3>Você me chama no WhatsApp</h3>
-          <p>Confirma o pedido e paga R$ 89,90 no Pix, em pagamento único. Sem cadastro e sem intermediário.</p>
+          <p>Confirma o pedido e paga R$ 99,90 no Pix, em pagamento único. Sem cadastro e sem intermediário.</p>
         </li>
         <li>
           <span class="no" aria-hidden="true">2</span>
@@ -687,7 +749,7 @@
         <div class="sob-medida">
           <span class="sm-tag">sob medida · valor a combinar</span>
           <h3>Quer algo exclusivo?</h3>
-          <p>O plano de R$ 89,90 usa uma estrutura pronta e testada, personalizada com o seu logo, cores, fotos e textos. Se você quer um layout criado do zero, várias páginas, loja virtual, agendamento online ou animações sob medida, a gente monta um projeto à parte.</p>
+          <p>O plano de R$ 99,90 usa uma estrutura pronta e testada, personalizada com o seu logo, cores, fotos e textos. Se você quer um layout criado do zero, várias páginas, loja virtual, agendamento online ou animações sob medida, a gente monta um projeto à parte.</p>
           <a class="sm-link" data-whatsapp="Oi! Vi a página do Site Profissional em 48h e queria um orçamento de um projeto sob medida." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Pedir orçamento no WhatsApp <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -709,9 +771,10 @@
             <li class="t-aparte t-anim">Domínio .com.br: à parte</li>
           </ul>
           <p class="t-online t-anim"><i></i>Publicado em seunegocio.pages.dev</p>
-          <div class="t-total t-anim"><span>Total</span><strong>R$ 89,90</strong></div>
+          <div class="t-total t-anim"><span>Total</span><span class="t-precos"><s data-so-lancamento><span class="sr">de </span>R$ 199,90</s><strong><span class="sr">por </span>R$ 99,90</strong></span></div>
+          <p class="t-promo t-anim" data-so-lancamento><b>-50%</b> preço de lançamento</p>
           <p class="t-pag">Pagamento único no Pix, direto pelo WhatsApp.</p>
-          <a class="botao botao-principal t-botao" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 89,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site</a>
+          <a class="botao botao-principal t-botao" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 99,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site</a>
         </div>
       </div>
     </div>
@@ -722,7 +785,7 @@
       <h2 class="titulo revela"><span class="rotulo" style="display:block">// faq</span>Dúvidas comuns</h2>
       <div class="faq revela" style="--d:.1s">
         <details>
-          <summary>Por que custa só R$ 89,90?</summary>
+          <summary>Por que custa só R$ 99,90?</summary>
           <p>Porque eu parto de uma estrutura pronta e testada e personalizo com a cara do seu negócio: logo, cores, fotos, textos, mapa e WhatsApp. Assim fica rápido e acessível. Se você quer um layout exclusivo, criado do zero, isso é um projeto sob medida, com valor a combinar pelo WhatsApp.</p>
         </details>
         <details>
@@ -735,7 +798,7 @@
         </details>
         <details>
           <summary>Tem mensalidade?</summary>
-          <p>Não. Você paga R$ 89,90 uma vez e a hospedagem fica por minha conta, sem cobrança mensal. O único custo opcional é o domínio .com.br.</p>
+          <p>Não. Você paga R$ 99,90 uma vez e a hospedagem fica por minha conta, sem cobrança mensal. O único custo opcional é o domínio .com.br.</p>
         </details>
         <details>
           <summary>Preciso ter domínio .com.br?</summary>
@@ -761,7 +824,7 @@
     <div class="wrap chamada-grade">
       <h2 class="titulo revela">Vamos colocar seu negócio no ar?</h2>
       <div class="acoes">
-        <a class="botao botao-principal" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 89,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site por R$ 89,90</a>
+        <a class="botao botao-principal" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 99,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site por R$ 99,90</a>
         <a class="botao botao-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">
           <svg class="bolha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>
           Tirar dúvida no WhatsApp
