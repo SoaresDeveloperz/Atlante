@@ -4,23 +4,11 @@
 <meta charset="utf-8">
 <script>
   /* ===================== EDITE AQUI ===================== */
-  const CHECKOUT_URL = "https://pay.kiwify.com.br/SEU-LINK"; // link do checkout do produto na Kiwify
   const WHATSAPP = "5524992258424";                         // 55 + DDD + número, só números (ex.: 5524999999999)
   /* ====================================================== */
   const MENSAGEM_PADRAO = "Oi! Vi a página do Site Profissional em 48h e tenho uma dúvida.";
 
   document.addEventListener("DOMContentLoaded", function () {
-    // Repassa as UTMs da página pro checkout (ajuda o Utmify a saber de onde veio a venda)
-    var checkout = CHECKOUT_URL;
-    try {
-      var destino = new URL(CHECKOUT_URL);
-      var origem = new URLSearchParams(location.search);
-      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck"].forEach(function (k) {
-        if (origem.has(k)) destino.searchParams.set(k, origem.get(k));
-      });
-      checkout = destino.toString();
-    } catch (e) {}
-    document.querySelectorAll("[data-checkout]").forEach(function (a) { a.href = checkout; });
     document.querySelectorAll("[data-whatsapp]").forEach(function (a) {
       var msg = a.getAttribute("data-whatsapp") || MENSAGEM_PADRAO;
       a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
@@ -558,13 +546,13 @@
       <h1>Seu site<br> no ar em<br> <span class="grad" data-scramble>48 horas.</span><span class="cursor" aria-hidden="true"></span></h1>
       <p class="sub">Site profissional de uma página, feito pro celular, com seus serviços, fotos, mapa, horário e botão de WhatsApp. Você manda o material e em até 48 horas úteis ele está no ar.</p>
       <div class="acoes">
-        <a class="botao botao-principal" data-checkout href="https://pay.kiwify.com.br/SEU-LINK">Quero meu site por R$ 89,90</a>
+        <a class="botao botao-principal" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 89,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site por R$ 89,90</a>
         <a class="botao botao-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">
           <svg class="bolha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>
           Tirar dúvida no WhatsApp
         </a>
       </div>
-      <p class="nota">Pagamento único, sem mensalidade. Pix ou cartão.</p>
+      <p class="nota">Pagamento único no Pix, sem mensalidade.</p>
     </div>
 
     <figure class="vitrine">
@@ -656,8 +644,8 @@
       <ol class="passos revela">
         <li>
           <span class="no" aria-hidden="true">1</span>
-          <h3>Você compra pela Kiwify</h3>
-          <p>R$ 89,90 no Pix ou no cartão, em pagamento único. Depois é só me chamar no WhatsApp.</p>
+          <h3>Você me chama no WhatsApp</h3>
+          <p>Confirma o pedido e paga R$ 89,90 no Pix, em pagamento único. Sem cadastro e sem intermediário.</p>
         </li>
         <li>
           <span class="no" aria-hidden="true">2</span>
@@ -699,8 +687,8 @@
           </ul>
           <p class="t-online t-anim"><i></i>Publicado em seunegocio.pages.dev</p>
           <div class="t-total t-anim"><span>Total</span><strong>R$ 89,90</strong></div>
-          <p class="t-pag">Pagamento único. Pix ou cartão, via Kiwify.</p>
-          <a class="botao botao-principal t-botao" data-checkout href="https://pay.kiwify.com.br/SEU-LINK">Quero meu site</a>
+          <p class="t-pag">Pagamento único no Pix, direto pelo WhatsApp.</p>
+          <a class="botao botao-principal t-botao" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 89,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site</a>
         </div>
       </div>
     </div>
@@ -746,7 +734,7 @@
     <div class="wrap chamada-grade">
       <h2 class="titulo revela">Vamos colocar seu negócio no ar?</h2>
       <div class="acoes">
-        <a class="botao botao-principal" data-checkout href="https://pay.kiwify.com.br/SEU-LINK">Quero meu site por R$ 89,90</a>
+        <a class="botao botao-principal" data-whatsapp="Oi! Quero contratar o Site Profissional em 48h por R$ 89,90." href="https://wa.me/5524992258424" target="_blank" rel="noopener">Quero meu site por R$ 89,90</a>
         <a class="botao botao-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">
           <svg class="bolha" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8Z"/></svg>
           Tirar dúvida no WhatsApp
@@ -762,7 +750,7 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="8.5" r="5.5" fill="#FF3D8B"/><path d="M5 28 16 15.5 27 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Atlante</span>
     </a>
-    <p>Sites de uma página para negócios locais.<br>Pagamento processado pela Kiwify.</p>
+    <p>Sites de uma página para negócios locais.<br>Atendimento e pagamento direto pelo WhatsApp.</p>
     <a class="link-whats" data-whatsapp href="https://wa.me/5524992258424" target="_blank" rel="noopener">Falar no WhatsApp</a>
   </div>
   <p class="wrap copy">© 2026 Atlante</p>
