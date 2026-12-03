@@ -1,0 +1,9 @@
+{
+  // Site estático publicado no Cloudflare Workers (atlante.marcusbellodev.workers.dev)
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "atlante",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
